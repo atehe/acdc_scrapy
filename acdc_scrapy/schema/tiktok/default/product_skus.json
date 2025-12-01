@@ -1,0 +1,73 @@
+{
+  "type": "object",
+  "properties": {
+    "cube_metadata": {
+      "type": "object",
+      "properties": {
+        "snapshot_timestamp": { "type": "number" },
+        "channel": { "type": "string" },
+        "project": { "type": ["string", "null"] },
+        "data_type": { "type": "string" },
+        "frequency": { "type": ["string", "null"] },
+        "provider": { "type": ["string", "null"] },
+        "country": { "type": "string" }
+      },
+      "required": ["channel", "data_type", "snapshot_timestamp", "country"]
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "username": { "type": ["string", "null"] },
+        "shop_name": { "type": "string" },
+        "seller_id": { "type": "string" },
+        "product_id": { "type": "string" },
+        "product_details": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": { "$ref": "#/$defs/ProductDetail" }
+            },
+            {
+              "$ref": "#/$defs/ProductDetail"
+            }
+          ]
+        }
+      },
+      "required": ["product_details"]
+    }
+  },
+  "required": ["cube_metadata", "data"],
+  "$defs": {
+    "ProductDetail": {
+      "type": "object",
+      "properties": {
+        "product_id": { "type": "string" },
+        "seller": { "type": "object" },
+        "product_base": { "type": "object" },
+        "sale_props": { "type": "array" },
+        "skus": { "type": "array" },
+        "product_detail_review": { "type": "object" },
+        "seller_id": { "type": "string" },
+        "category_info": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "category_id": { "type": "string" },
+              "category_name": { "type": "string" }
+            },
+            "required": ["category_id", "category_name"]
+          }
+        }
+      },
+      "required": [
+        "product_base",
+        "product_id",
+        "sale_props",
+        "seller",
+        "seller_id",
+        "skus"
+      ]
+    }
+  }
+}

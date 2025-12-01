@@ -1,0 +1,102 @@
+{
+  "type": "object",
+  "properties": {
+    "cube_metadata": {
+      "type": "object",
+      "properties": {
+        "snapshot_timestamp": { "type": "number" },
+        "channel": { "type": "string" },
+        "project": { "type": ["string", "null"] },
+        "data_type": { "type": "string" },
+        "frequency": { "type": ["string", "null"] },
+        "provider": { "type": ["string", "null"] },
+        "country": { "type": "string" },
+        "username": { "type": "string" }
+      },
+      "required": [
+        "channel",
+        "data_type",
+        "snapshot_timestamp",
+        "username",
+        "country"
+      ]
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "type": "object",
+          "properties": {
+            "products": {
+              "type": "object",
+              "properties": {
+                "product_list_map": {
+                  "type": "object",
+                  "properties": {
+                    "Showcase.Profile_Page_Showcase_Feeds.Common": {
+                      "type": "object",
+                      "properties": {
+                        "product_list": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "product_id": { "type": "string" },
+                              "title": {
+                                "type": "object",
+                                "properties": { "title": { "type": "string" } },
+                                "required": ["title"]
+                              },
+                              "price": {
+                                "type": "object",
+                                "properties": {
+                                  "sku_id": { "type": "string" },
+                                  "sale_price_decimal": { "type": "string" },
+                                  "origin_price_decimal": { "type": "string" },
+                                  "sale_price_format": { "type": "string" },
+                                  "origin_price_format": { "type": "string" },
+                                  "discount_format": { "type": "string" },
+                                  "discount_decimal": { "type": "string" }
+                                },
+                                "anyOf": [
+                                  { "required": ["origin_price_decimal"] },
+                                  { "required": ["origin_price_format"] },
+                                  { "required": ["sale_price_decimal"] },
+                                  { "required": ["sale_price_format"] }
+                                ]
+                              },
+                              "sku_ids": {
+                                "type": "array",
+                                "items": { "type": "string" }
+                              },
+                              "seller_id": { "type": "string" },
+                              "official_creator_id": { "type": "string" }
+                            },
+                            "required": [
+                              "official_creator_id",
+                              "price",
+                              "product_id",
+                              "seller_id",
+                              "sku_ids",
+                              "title"
+                            ]
+                          }
+                        }
+                      },
+                      "required": ["product_list"]
+                    }
+                  },
+                  "required": ["Showcase.Profile_Page_Showcase_Feeds.Common"]
+                }
+              },
+              "required": ["product_list_map"]
+            }
+          },
+          "required": ["products"]
+        }
+      },
+      "required": ["data"]
+    }
+  },
+  "required": ["cube_metadata", "data"]
+}

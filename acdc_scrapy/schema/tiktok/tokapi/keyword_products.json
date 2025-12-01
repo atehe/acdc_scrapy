@@ -1,0 +1,90 @@
+{
+  "type": "object",
+  "properties": {
+    "cube_metadata": {
+      "type": "object",
+      "properties": {
+        "snapshot_timestamp": { "type": "number" },
+        "channel": { "type": "string" },
+        "project": { "type": ["string", "null"] },
+        "data_type": { "type": "string" },
+        "frequency": { "type": ["string", "null"] },
+        "provider": { "type": ["string", "null"] },
+        "country": { "type": "string" },
+        "keyword": { "type": "string" }
+      },
+      "required": [
+        "channel",
+        "data_type",
+        "snapshot_timestamp",
+        "keyword",
+        "country"
+      ]
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "e_com_items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "type": { "type": "integer" },
+              "product_info": {
+                "type": "object",
+                "properties": {
+                  "product_id": { "type": "integer" },
+                  "title": { "type": "string" },
+                  "price": { "type": "integer" },
+                  "currency": { "type": "string" },
+                  "format_price": { "type": "string" },
+                  "celling_price": { "type": "string" },
+                  "floor_price": { "type": "string" },
+                  "seller_product_info": {
+                    "type": "object",
+                    "properties": {
+                      "seller_id": { "type": "integer" },
+                      "seller_name": { "type": "string" },
+                      "shop_creator_info": {
+                        "type": "object",
+                        "properties": {
+                          "user_id": { "type": "string" }
+                        },
+                        "required": ["user_id"]
+                      }
+                    },
+                    "required": ["seller_id", "seller_name"]
+                  },
+                  "sold_count": { "type": "integer" },
+                  "currency_symbol": { "type": "string" },
+                  "format_price_number": { "type": "string" },
+                  "format_origin_price_number": { "type": "string" },
+                  "discount": { "type": "string" },
+                  "product_rating": { "type": "string" },
+                  "format_discount": { "type": "string" },
+                  "global_sold_count": { "type": "integer" },
+                  "sku_ids": { "type": "array", "items": { "type": "string" } },
+                  "review_count": { "type": "integer" },
+                  "format_origin_price": { "type": "string" }
+                },
+                "required": [
+                  "product_id",
+                  "title",
+                  "price",
+                  "seller_product_info",
+                  "sold_count",
+                  "sku_ids"
+                ]
+              }
+            }
+          },
+          "contains": {
+            "required": ["product_info"]
+          }
+        }
+      },
+      "required": ["e_com_items"]
+    }
+  },
+  "required": ["cube_metadata", "data"]
+}

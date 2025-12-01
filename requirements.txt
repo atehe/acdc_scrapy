@@ -1,0 +1,13 @@
+boto3==1.34.146
+jsonschema==4.24.0
+gspread==6.1.2
+google-auth==2.32.0
+gspread-dataframe>=4.0.0
+pandas==2.2.2
+playwright==1.56.0
+psycopg2-binary>=2.9.9
+python-dotenv==1.0.1
+scalene==1.5.51
+scrapy-playwright==0.0.44
+scrapy-zyte-api==0.21.0
+Scrapy==2.11.2
